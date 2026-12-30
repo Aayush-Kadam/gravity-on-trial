@@ -2,7 +2,7 @@
 
 **A reproducible computational astrophysics laboratory for investigating the rotation curves of 175 observed SPARC galaxies.**
 
-Source-only release candidate: the full benchmark is generated locally from official data. Galaxy Lab, Model Arena, Model Fragility Atlas and Evidence Vault expose observations, residuals, assumptions, warnings and real evidence exports. R0R passed clean-room reproduction; publication still requires owner approval.
+GitHub source releases [v1.0.0](https://github.com/Aayush-Kadam/gravity-on-trial/releases/tag/v1.0.0) and [v1.0.1](https://github.com/Aayush-Kadam/gravity-on-trial/releases/tag/v1.0.1) are public. This does not establish peer review or journal acceptance. As before, the full benchmark is generated locally from official data. Galaxy Lab, Model Arena, Model Fragility Atlas and Evidence Vault expose observations, residuals, assumptions, warnings and real evidence exports. The R0R report describes a historical clean-room reproduction.
 
 ## Setup on Windows
 
