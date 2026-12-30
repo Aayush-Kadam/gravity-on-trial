@@ -1,0 +1,188 @@
+{
+  "base_repair_commit": "ed620caf6781601de4b279cc3fb57c0c361ff3ea",
+  "base_repository": "Aayush-Kadam/gravity-on-trial",
+  "benchmark_status": "Source-only candidate; full current-revision observational benchmark not reproduced. Old receipts remain historical evidence.",
+  "changed_or_added_files": [
+    {
+      "after": {
+        "bytes": 7591,
+        "sha256": "05e6bb4fbeff416d96ead111573f6ed9d490d97d4ed2c0f262593149813dc3d4"
+      },
+      "before_base_commit": {
+        "bytes": 6581,
+        "sha256": "8dced37223e817b8463187f6c03f05419a4027689cff6e949df22fc49a7d438e"
+      },
+      "change": "MODIFIED",
+      "historical_publication_sha256": "c5efc87d22e0cd490ffa842bb36e3d9aa402d0405780587b7a0ef90b1c373bde",
+      "path": "README.md"
+    },
+    {
+      "after": {
+        "bytes": 20997,
+        "sha256": "70dba6a1bed5f261c6ce0d9528545f1598bbdabeae6d20689647a355931e464e"
+      },
+      "before_base_commit": {
+        "bytes": 19407,
+        "sha256": "eed5016fe03d401774fe3b2afe1b670a4ff1c573fe41b5a797e0b93c481d7eb1"
+      },
+      "change": "MODIFIED",
+      "historical_publication_sha256": "eed5016fe03d401774fe3b2afe1b670a4ff1c573fe41b5a797e0b93c481d7eb1",
+      "path": "benchmark_setup.py"
+    },
+    {
+      "after": {
+        "bytes": 1430,
+        "sha256": "6a477e216e287da9ecc9650bdf41e7f685fd22f7085e89a101d26da3d0cb8609"
+      },
+      "before_base_commit": {
+        "bytes": 1391,
+        "sha256": "c8f9a7cecaaba3627e2d0bbe3fcfee28316652a2f7e6918f0ff3c25b37d58dc0"
+      },
+      "change": "MODIFIED",
+      "historical_publication_sha256": "c8f9a7cecaaba3627e2d0bbe3fcfee28316652a2f7e6918f0ff3c25b37d58dc0",
+      "path": "m4_data.py"
+    },
+    {
+      "after": {
+        "bytes": 1188,
+        "sha256": "1db36e609c16b5cf91bdc758c7f5bd467b601cc7ad35e57708e205c04a0422a9"
+      },
+      "before_base_commit": null,
+      "change": "ADDED",
+      "historical_publication_sha256": null,
+      "path": "official_source.py"
+    },
+    {
+      "after": {
+        "bytes": 3173,
+        "sha256": "ffeef2aeb6d9e906e88e1ab8f49427c7da04eeafd213c71f2bc0b7b6b62958f6"
+      },
+      "before_base_commit": {
+        "bytes": 3089,
+        "sha256": "cd8d3896dc526f9554f430c64f789cb59585193c149d72ced23aee98dee19cf8"
+      },
+      "change": "MODIFIED",
+      "historical_publication_sha256": "cd8d3896dc526f9554f430c64f789cb59585193c149d72ced23aee98dee19cf8",
+      "path": "tests/test_bootstrap.py"
+    },
+    {
+      "after": {
+        "bytes": 6756,
+        "sha256": "87bc1bed78b75ccd57c5a3ff04ee75c8655fb4a7d153091a8a2995cf2b88b763"
+      },
+      "before_base_commit": null,
+      "change": "ADDED",
+      "historical_publication_sha256": null,
+      "path": "tests/test_official_source.py"
+    }
+  ],
+  "current_bootstrap_identity": {
+    "files": {
+      "benchmark_setup.py": "70dba6a1bed5f261c6ce0d9528545f1598bbdabeae6d20689647a355931e464e",
+      "configs\\gate0r.json": "98c03cd67f8b3cb94c331bad9c442f50b2e58737cac95b6a87b60f5c6516ab8c",
+      "configs\\m1_v1.json": "3a40a0fa753ce54326d5f5e905c9e6ddb0f038f8e16254413c89417a2719e98a",
+      "configs\\m2_v1.json": "117665c1b2204925b5eaae2c81ce960ddfed4e4223d974c8bc39dafb7db009b8",
+      "configs\\m3_v1.json": "b8f4f888d2156a9a75e66c94ca355ea72422c001259dfd83bf4e2e4bf43de9ba",
+      "data/manifests/acquisition.json": "2a18f68d4e7748e1f6ecbfbac0ab3170b6daddcbffab32a3ddbd4bd8fd0113b7",
+      "m1_worker.py": "0a963e6491de3fe9149b84e4fd67a74c6686857f052520aedb52c1dbb00e444a",
+      "m2_compare.py": "0291cfb47a3ffa2cfc358968c1c5acd40732b5244f5c705340bc4c0252eb25a1",
+      "m2_worker.py": "11783f65cce725b5156f4da3d40f7f34411810006ef21feb7f68483598ca16ee",
+      "m3_aggregate.py": "e35e23059be169d6ec997b3900be3fa080d8db019ff0cad215d29a9f8bfbdd4a",
+      "m3_independent_audit.py": "f9ba2867e9102f5700892d4f6f8223f68a08ba24feaf0934eb5feace049abd80",
+      "m3_metrics.py": "d54eb1cae72b365f83b560a39b3379d60dee0e48f050409ab3a6f744bda64ab2",
+      "m3_plots.py": "baea792d18a7f8e84cca0a34f3dd5ce33e170aa3bd0fa25ea1307b97e8217b11",
+      "m3_science.py": "e19d986cf84055fe602268d77bf6ecaa50d8c3ecc77a9a046f8d9a692abbb006",
+      "m3_validate.py": "4d8ae251ec97545631fb3a4e63a4335b1bcba4351fc57a092026e61db7e3df56",
+      "m3_worker.py": "9c0e5f2cf18a43f580d205cfd93efd8b18a3b02a389dd1a98154617cd89212d8",
+      "official_source.py": "1db36e609c16b5cf91bdc758c7f5bd467b601cc7ad35e57708e205c04a0422a9",
+      "requirements-r0-lock.txt": "1513441a3655ab3e1a1dc5a81dedf16770bfdfcf48530a6d5ce5d2dfd398d811",
+      "src\\gravity_on_trial\\__init__.py": "ed2378643d77aef61dc070f8a635692eb30b614db421154cf64cccaca25b86a2",
+      "src\\gravity_on_trial\\gate0_ingestion.py": "46a6ee01af6f2b370dbc46b34cb8034d78fe966493e2eff001e5e67d8a216f8c",
+      "src\\gravity_on_trial\\halos.py": "c74adb53cf857521459bc0295b67f555db45b5958dace66b10462389e419bac1",
+      "src\\gravity_on_trial\\m1_inference.py": "e0626e9d41a6bb9df43a514d5a22719b10f037ad2dee2bde0a10b0ddbd340f80",
+      "src\\gravity_on_trial\\m1_physics.py": "87939953b4fa0a9a5386957fa7bb517a2bff487438d3916ac91ba8757bfa0983"
+    },
+    "revision": "f4faa659edd23e6029947adeb9241871c4080280b32d2ae6ec86d2df162c9255",
+    "schema": "gravity-source-bootstrap-v1"
+  },
+  "delta_self_hash": "Excluded to avoid feedback; package/checkpoint hash covers this file separately.",
+  "historical_mismatches_at_base": [
+    {
+      "base_sha256": "8dced37223e817b8463187f6c03f05419a4027689cff6e949df22fc49a7d438e",
+      "historical_sha256": "c5efc87d22e0cd490ffa842bb36e3d9aa402d0405780587b7a0ef90b1c373bde",
+      "path": "README.md"
+    }
+  ],
+  "historical_mismatches_current": [
+    {
+      "current_sha256": "70dba6a1bed5f261c6ce0d9528545f1598bbdabeae6d20689647a355931e464e",
+      "historical_sha256": "eed5016fe03d401774fe3b2afe1b670a4ff1c573fe41b5a797e0b93c481d7eb1",
+      "path": "benchmark_setup.py"
+    },
+    {
+      "current_sha256": "6a477e216e287da9ecc9650bdf41e7f685fd22f7085e89a101d26da3d0cb8609",
+      "historical_sha256": "c8f9a7cecaaba3627e2d0bbe3fcfee28316652a2f7e6918f0ff3c25b37d58dc0",
+      "path": "m4_data.py"
+    },
+    {
+      "current_sha256": "05e6bb4fbeff416d96ead111573f6ed9d490d97d4ed2c0f262593149813dc3d4",
+      "historical_sha256": "c5efc87d22e0cd490ffa842bb36e3d9aa402d0405780587b7a0ef90b1c373bde",
+      "path": "README.md"
+    },
+    {
+      "current_sha256": "ffeef2aeb6d9e906e88e1ab8f49427c7da04eeafd213c71f2bc0b7b6b62958f6",
+      "historical_sha256": "cd8d3896dc526f9554f430c64f789cb59585193c149d72ced23aee98dee19cf8",
+      "path": "tests/test_bootstrap.py"
+    }
+  ],
+  "historical_publication_manifest": {
+    "entries": 313,
+    "path": "PUBLICATION_MANIFEST.json",
+    "sha256": "c8079fdc5f37951a0e7b7fc57c47975328ade4bfb899cc0833f3797c96bcbe40",
+    "unchanged": true
+  },
+  "prior_base_bootstrap_identity": {
+    "files": {
+      "benchmark_setup.py": "eed5016fe03d401774fe3b2afe1b670a4ff1c573fe41b5a797e0b93c481d7eb1",
+      "configs\\gate0r.json": "98c03cd67f8b3cb94c331bad9c442f50b2e58737cac95b6a87b60f5c6516ab8c",
+      "configs\\m1_v1.json": "3a40a0fa753ce54326d5f5e905c9e6ddb0f038f8e16254413c89417a2719e98a",
+      "configs\\m2_v1.json": "117665c1b2204925b5eaae2c81ce960ddfed4e4223d974c8bc39dafb7db009b8",
+      "configs\\m3_v1.json": "b8f4f888d2156a9a75e66c94ca355ea72422c001259dfd83bf4e2e4bf43de9ba",
+      "data/manifests/acquisition.json": "2a18f68d4e7748e1f6ecbfbac0ab3170b6daddcbffab32a3ddbd4bd8fd0113b7",
+      "m1_worker.py": "0a963e6491de3fe9149b84e4fd67a74c6686857f052520aedb52c1dbb00e444a",
+      "m2_compare.py": "0291cfb47a3ffa2cfc358968c1c5acd40732b5244f5c705340bc4c0252eb25a1",
+      "m2_worker.py": "11783f65cce725b5156f4da3d40f7f34411810006ef21feb7f68483598ca16ee",
+      "m3_aggregate.py": "e35e23059be169d6ec997b3900be3fa080d8db019ff0cad215d29a9f8bfbdd4a",
+      "m3_independent_audit.py": "f9ba2867e9102f5700892d4f6f8223f68a08ba24feaf0934eb5feace049abd80",
+      "m3_metrics.py": "d54eb1cae72b365f83b560a39b3379d60dee0e48f050409ab3a6f744bda64ab2",
+      "m3_plots.py": "baea792d18a7f8e84cca0a34f3dd5ce33e170aa3bd0fa25ea1307b97e8217b11",
+      "m3_science.py": "e19d986cf84055fe602268d77bf6ecaa50d8c3ecc77a9a046f8d9a692abbb006",
+      "m3_validate.py": "4d8ae251ec97545631fb3a4e63a4335b1bcba4351fc57a092026e61db7e3df56",
+      "m3_worker.py": "9c0e5f2cf18a43f580d205cfd93efd8b18a3b02a389dd1a98154617cd89212d8",
+      "requirements-r0-lock.txt": "1513441a3655ab3e1a1dc5a81dedf16770bfdfcf48530a6d5ce5d2dfd398d811",
+      "src\\gravity_on_trial\\__init__.py": "ed2378643d77aef61dc070f8a635692eb30b614db421154cf64cccaca25b86a2",
+      "src\\gravity_on_trial\\gate0_ingestion.py": "46a6ee01af6f2b370dbc46b34cb8034d78fe966493e2eff001e5e67d8a216f8c",
+      "src\\gravity_on_trial\\halos.py": "c74adb53cf857521459bc0295b67f555db45b5958dace66b10462389e419bac1",
+      "src\\gravity_on_trial\\m1_inference.py": "e0626e9d41a6bb9df43a514d5a22719b10f037ad2dee2bde0a10b0ddbd340f80",
+      "src\\gravity_on_trial\\m1_physics.py": "87939953b4fa0a9a5386957fa7bb517a2bff487438d3916ac91ba8757bfa0983"
+    },
+    "revision": "ed87eacae92057e0189cb6e0bff7ea4136b3ebdffaf249d4ee4dbc944fbfa8e3",
+    "schema": "gravity-source-bootstrap-v1"
+  },
+  "prior_repair_added_files": [
+    {
+      "bytes": 115,
+      "path": ".github/dependabot.yml",
+      "sha256": "214d940291cfd9b997df6bc72802aac3ddcbb4895843195a94453f97215075ca"
+    },
+    {
+      "bytes": 666,
+      "path": ".github/workflows/validation.yml",
+      "sha256": "fbc39698f596afdd0e6d6ce03b1e33a886f10a3503dde8001079933f91b72ba2"
+    }
+  ],
+  "publication_status": "UNPUBLISHED_SOURCE_HARDENING_DELTA",
+  "release_status": "No new release or publication claimed; historical manifest retained byte-for-byte.",
+  "schema": "gravity-source-revision-delta-v1",
+  "scientific_contract_files_verified": 15
+}

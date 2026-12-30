@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import benchmark_setup as b
 def specimen(tmp_path,body=b'unit-control-only'):
-    e={'url':'https://invalid.example/CONTROL.mrt','bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()};b.save(tmp_path/'data/manifests/acquisition.json',[e]);return e
+    e={'url':'https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt','bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()};b.save(tmp_path/'data/manifests/acquisition.json',[e]);return e
 def test_missing_benchmark_setup_state(tmp_path):assert b.state(tmp_path)[0] is False
 def test_offline_before_setup(tmp_path):assert 'Setup required' in b.state(tmp_path)[1]
 def test_download_failure(tmp_path):
@@ -17,13 +17,13 @@ def test_unexpected_hash_not_saved(tmp_path):
     with pytest.raises(RuntimeError,match='source hash'):b.acquire(tmp_path,lambda u:(b'wrong bytes',200,u))
     assert not list((tmp_path/'data/raw').glob('*.mrt'))
 def test_existing_corrupt_source_not_overwritten(tmp_path):
-    e=specimen(tmp_path);p=tmp_path/'data/raw/CONTROL.mrt';p.parent.mkdir();p.write_bytes(b'bad')
-    with pytest.raises(RuntimeError):b.acquire(tmp_path)
+    e=specimen(tmp_path);p=tmp_path/'data/raw/SPARC_Lelli2016c.mrt';p.parent.mkdir();p.write_bytes(b'bad')
+    with pytest.raises(RuntimeError,match='Unexpected source hash'):b.acquire(tmp_path)
     assert p.read_bytes()==b'bad'
 def test_incomplete_acquisition_no_completion(tmp_path):
-    e=specimen(tmp_path);b.save(tmp_path/'data/manifests/acquisition.json',[e,{**e,'url':'https://invalid.example/SECOND.mrt'}])
+    e=specimen(tmp_path);b.save(tmp_path/'data/manifests/acquisition.json',[e,{**e,'url':'https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt'}])
     def partial(url):
-        if 'SECOND' in url:raise OSError('controlled second-file failure')
+        if 'MassModels' in url:raise OSError('controlled second-file failure')
         return b'unit-control-only',200,url
     with pytest.raises(OSError):b.acquire(tmp_path,partial)
     assert not b.read(tmp_path/'results/bootstrap/v1/acquisition.json')['complete']
