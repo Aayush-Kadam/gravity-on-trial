@@ -1,6 +1,7 @@
 """Source-only, checkpointed, atomic benchmark bootstrap. No developer data imports."""
-import argparse,collections,datetime,hashlib,importlib.metadata,json,math,os,shutil,subprocess,sys,time,urllib.request,uuid
+import argparse,collections,datetime,hashlib,importlib.metadata,json,math,os,shutil,subprocess,sys,time,uuid
 from pathlib import Path
+from official_source import official_filename, open_official
 ROOT=Path(__file__).resolve().parent
 SCHEMA='gravity-source-bootstrap-v1'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -11,9 +12,12 @@ def require(condition,message):
     if not condition:raise RuntimeError(message)
 def source_identity(root):
     cfg=read(root/'configs/r0r_source_contract.json')
-    for name,want in cfg['files'].items():require(sha(root/name)==want,'Frozen scientific source/config mismatch: '+name)
-    files={name:sha(root/name) for name in cfg['files']}
-    for name in ['benchmark_setup.py','m3_aggregate.py','m3_validate.py','m3_independent_audit.py','m3_plots.py','requirements-r0-lock.txt','data/manifests/acquisition.json']:
+    # Preserve the frozen Windows path keys in the identity while resolving them
+    # portably for read-only verification. The bootstrap platform guard is unchanged.
+    def contract_path(name):return root.joinpath(*name.replace('\\','/').split('/'))
+    for name,want in cfg['files'].items():require(sha(contract_path(name))==want,'Frozen scientific source/config mismatch: '+name)
+    files={name:sha(contract_path(name)) for name in cfg['files']}
+    for name in ['benchmark_setup.py','official_source.py','m3_aggregate.py','m3_validate.py','m3_independent_audit.py','m3_plots.py','requirements-r0-lock.txt','data/manifests/acquisition.json']:
         files[name]=sha(root/name)
     return {'schema':SCHEMA,'files':files,'revision':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
 def check_environment(root):
@@ -22,18 +26,20 @@ def check_environment(root):
         if '==' in line and not line.startswith('#'):
             name,version=line.strip().split('==');require(importlib.metadata.version(name)==version,'Dependency mismatch: '+name+'; install requirements-r0-lock.txt in an isolated environment')
 def fetch(url):
-    with urllib.request.urlopen(url,timeout=30) as r:
+    with open_official(url,timeout=30) as r:
         body=r.read(5_000_001);status=r.status;final=r.url
     require(len(body)<=5_000_000,'Official source exceeds bounded 5 MB size')
     return body,status,final
 def acquire(build,fetcher=fetch):
     started=time.perf_counter();entries=read(build/'data/manifests/acquisition.json');report=[]
     for e in entries:
-        p=build/'data/raw'/e['url'].rsplit('/',1)[1];p.parent.mkdir(parents=True,exist_ok=True)
+        p=build/'data/raw'/official_filename(e['url']);p.parent.mkdir(parents=True,exist_ok=True)
         row={'url':e['url'],'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
         if p.exists():body=p.read_bytes();row['retrieval']='verified existing checkpoint'
         else:
-            body,status,final=fetcher(e['url']);row.update(retrieval='official HTTP acquisition',HTTP_status=status,final_url=final)
+            body,status,final=fetcher(e['url']);official_filename(final)
+            require(final==e['url'],'Unexpected redirect from approved SPARC source')
+            row.update(retrieval='official HTTP acquisition',HTTP_status=status,final_url=final)
         require(hashlib.sha256(body).hexdigest()==e['sha256'],'Unexpected source hash; no replacement saved: '+p.name)
         require(len(body)==e['bytes'],'Unexpected source byte count: '+p.name)
         if not p.exists():tmp=p.with_suffix(p.suffix+'.download');tmp.write_bytes(body);os.replace(tmp,p)
@@ -155,15 +161,32 @@ def state(root):
         for stage,want in r['manifest_hashes'].items():require(sha(root/f'results/{stage}/v1/artifacts_manifest.json')==want,'Missing/corrupt benchmark manifest')
         return True,'Complete locally regenerated benchmark'
     except Exception as e:return False,'Setup validation failed: '+str(e)+'; run python benchmark_setup.py verify'
+def receipt_provenance(root,current_identity):
+    """Classify verified local receipts without rewriting a prior source revision."""
+    receipt=read(root/'results/bootstrap/v1/receipt.json')
+    stored=read(root/'bootstrap_identity.json')
+    require(stored.get('schema')==SCHEMA,'Invalid stored source identity schema')
+    expected=hashlib.sha256(json.dumps(stored['files'],sort_keys=True).encode()).hexdigest()
+    require(stored.get('revision')==expected,'Stored source revision digest mismatch')
+    require(receipt.get('source_revision')==expected,'Receipt/source revision mismatch')
+    current=current_identity['revision']
+    return {'receipt_source_revision':expected,'current_source_revision':current,
+            'matches_current_source':expected==current,
+            'status':'CURRENT_SOURCE_RECEIPT_VERIFIED' if expected==current else 'HISTORICAL_RECEIPT_INTEGRITY_VERIFIED'}
+def verify_report(root):
+    ready,message=state(root);require(ready,message)
+    result=validate_results(root)
+    result['provenance']=receipt_provenance(root,source_identity(root))
+    return result
 def bootstrap(args):
     check_environment(ROOT);identity=source_identity(ROOT);ready,_=state(ROOT)
     if ready:
-        require(read(ROOT/'bootstrap_identity.json')==identity,'Existing benchmark source revision differs; use a separate source directory')
+        require(read(ROOT/'bootstrap_identity.json')==identity,'Existing benchmark source revision differs; verify historical evidence or use a separate fresh source directory. Existing receipt and results are preserved.')
         report=validate_results(ROOT);print(json.dumps({'status':'ALREADY_COMPLETE','validation':report}));return
     require(not (ROOT/'results/bootstrap/v1/receipt.json').exists(),'Existing receipt is invalid; do not overwrite. Restore evidence or use a new directory.')
     require(not (ROOT/'results').exists() or not any(p.is_file() for p in (ROOT/'results').rglob('*')),'Existing result files are protected; use a separate fresh source directory')
     for e in read(ROOT/'data/manifests/acquisition.json'):
-        p=ROOT/'data/raw'/e['url'].rsplit('/',1)[1]
+        p=ROOT/'data/raw'/official_filename(e['url'])
         if p.exists():require(sha(p)==e['sha256'],'Existing source hash mismatch; file not overwritten: '+p.name)
     lock=ROOT/'.bootstrap/active.lock';lock.parent.mkdir(exist_ok=True)
     try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
@@ -221,7 +244,7 @@ def main():
     sub.add_parser('verify');p=sub.add_parser('worker');p.add_argument('build');p.add_argument('stage');p.add_argument('ids',nargs='+')
     args=parser.parse_args()
     if args.command=='worker':worker(args.build,args.stage,args.ids)
-    elif args.command=='verify':require(state(ROOT)[0],state(ROOT)[1]);print(json.dumps(validate_results(ROOT)))
+    elif args.command=='verify':print(json.dumps(verify_report(ROOT)))
     else:bootstrap(args)
 if __name__=='__main__':
     try:main()
